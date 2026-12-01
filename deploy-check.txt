@@ -1,0 +1,22 @@
+# Sondes jouees par ~/deploy.sh sur le VPS, apres chaque deploiement.
+#
+#   chemin            code attendu   marqueur attendu dans le corps
+#
+# Pourquoi un 401 est la BONNE reponse : toutes les routes API du portail
+# passent par l'authentification, aucune n'est atteignable sans jeton. Un 401
+# accompagne de son message prouve donc d'un seul appel que
+#
+#   - les routes API ont bien ete construites      (sinon 404)
+#   - le serveur ne plante pas en les servant      (sinon 500)
+#   - la couche d'authentification repond          (un 200 serait une faille)
+#
+# Le marqueur compte autant que le code : une page d'erreur generique peut
+# porter le bon code sans venir de l'application.
+#
+# CE QUE CES SONDES NE COUVRENT PAS : le portail parle a Keycloak par un
+# compte de service (`portal-server`). Sans jeton, la requete est refusee
+# AVANT d'atteindre Keycloak — donc un secret perime ou un Keycloak a terre
+# ne se verrait pas ici. Ca se verrait a la premiere connexion reelle.
+
+/api/admin/roles   401   Authentification requise
+/api/admin/users   401   Authentification requise
