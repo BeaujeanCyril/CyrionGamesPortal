@@ -324,7 +324,7 @@ onMounted(() => {
 
     <!-- Footer -->
     <footer class="py-8 text-center text-gray-500 text-sm">
-      <p>&copy; 2025 Cyrion Games. Tous droits réservés.</p>
+      <p>&copy; 2027 Cyrion Games. Tous droits réservés.</p>
     </footer>
   </div>
 </template>
